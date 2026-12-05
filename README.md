@@ -5,7 +5,7 @@ https://github.com/user-attachments/assets/34726ac4-edb4-48ff-ac0c-79bac2d73d84
 
 
 ## 📌 Project Overview
-This project analyzes the **DataCo Smart Supply Chain Dataset (180,000+ records)** to identify operational bottlenecks, late delivery risks, fraud patterns, and top revenue-generating product categories using **MySQL**.
+This project analyzes the **DataCo Smart Supply Chain Dataset (105,000+ records)** to identify operational bottlenecks, late delivery risks, fraud patterns, and top revenue-generating product categories using **MySQL**.
 
 ## 🛠️ Workflow & Methodology
 1. **Data Cleaning & Standardization:** Resolved 90,000+ missing values in `Order Zipcode` and `Customer Lname`, fixed corrupted UTF-8 city names, and validated pricing/quantity integrity.
