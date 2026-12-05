@@ -11,7 +11,7 @@
 CREATE DATABASE IF NOT EXISTS supply_chain_db;
 USE supply_chain_db;
 
-RENAME TABLES datacosupplychaindataset to supply_chain;
+RENAME TABLE datacosupplychaindataset to supply_chain;
 
 SHOW TABLES;
 
@@ -31,11 +31,17 @@ ALTER TABLE supply_chain
 ADD COLUMN order_datetime datetime,
 ADD COLUMN shipping_datetime datetime;
  
- 
-update supply_chain
-SET order_datetime=str_to_date('order date(dateorders)','%m/%d/%Y %H:%i'),
-shipping_datetime=str_to_date('shipping_date(dateshipping)','%m/%d/%Y %H:%i');
-    
+UPDATE supply_chain
+SET order_datetime =
+STR_TO_DATE(
+  `order date (DateOrders)`,
+  '%m/%d/%Y %H:%i'
+),
+shipping_datetime =
+STR_TO_DATE(
+  `shipping date (DateOrders)`,
+  '%m/%d/%Y %H:%i'
+); 
 
 alter table supply_chain
 drop column `Customer Email`,
@@ -99,7 +105,7 @@ where `Department Id` is not null ;
 
 alter table departments add primary key (department_id);
 
-CREATE TABLE categorys as
+CREATE TABLE categories as
 select distinct 
       `Category Id` as category_id,
 	  `Category Name`as category_name,
@@ -107,7 +113,7 @@ select distinct
 from supply_chain 
 where `Category Id`is not null;
 
-alter table categorys add primary key (category_id);
+alter table categories add primary key (category_id);
 
 CREATE TABLE products as 
 select distinct 
@@ -179,7 +185,7 @@ ALTER TABLE categories
 ADD CONSTRAINT fk_cat_dept
 FOREIGN KEY (department_id) REFERENCES departments(department_id);
 
--- 2.  link the products to categorie
+-- 2.  link the products to categories
 ALTER TABLE products
 ADD CONSTRAINT fk_prod_cat
 FOREIGN KEY (category_id) REFERENCES categories(category_id);
@@ -229,7 +235,7 @@ ORDER BY total_revenue DESC
 LIMIT 10;
 
 
--- Q3: Product Ranking - Top 2 Best-Selling Products per Department (CTE + Window Function)
+-- Q3: Product Ranking - Top 2 product by total sales per Department (CTE + Window Function)
 WITH ProductRanking AS (
     SELECT 
         d.department_name,
