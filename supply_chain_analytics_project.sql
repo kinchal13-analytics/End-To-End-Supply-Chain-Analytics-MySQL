@@ -146,8 +146,8 @@ CREATE TABLE orders AS
 SELECT 
     `Order Id` AS order_id,
     MAX(`Customer Id`) AS customer_id,
-    MAX(`order date (DateOrders)`) AS order_date,
-    MAX(`shipping date (DateOrders)`) AS shipping_date,
+    MAX(`order_datetime`) AS order_date,
+    MAX(`shipping_datetime`) AS shipping_date,
     MAX(`Days for shipping (real)`) AS days_shipping_real,
     MAX(`Days for shipment (scheduled)`) AS days_shipment_scheduled,
     MAX(`Delivery Status`) AS delivery_status,
@@ -228,7 +228,7 @@ SELECT
     ROUND(SUM(oi.profit), 2) AS total_profit
 FROM order_items oi
 JOIN products p ON oi.product_id = p.product_id
-JOIN categorys c ON p.category_id = c.category_id
+JOIN categories c ON p.category_id = c.category_id
 JOIN departments d ON c.department_id = d.department_id
 GROUP BY d.department_name, c.category_name
 ORDER BY total_revenue DESC
