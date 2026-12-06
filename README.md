@@ -9,7 +9,7 @@ This project analyzes the **DataCo Smart Supply Chain Dataset (105,000+ records)
 
 ## 🛠️ Workflow & Methodology
 1. **Data Cleaning & Standardization:** Resolved 90,000+ missing values in `Order Zipcode` and `Customer Lname`, fixed corrupted UTF-8 city names, and validated pricing/quantity integrity.
-2. **Database Normalization (3NF):** Transformed a flat denormalized table into **6 relational tables** (`departments`, `categories`, `products`, `customers`, `orders`, `order_items`) linked via Primary and Foreign Keys.
+2. **Database Normalization:** Transformed a flat denormalized table into **6 relational tables** (`departments`, `categories`, `products`, `customers`, `orders`, `order_items`) linked via Primary and Foreign Keys.
 3. **Business KPI Analysis:** Leveraged **Multi-table JOINs, CTEs, Window Functions (`DENSE_RANK`), and Conditional Aggregation** to extract actionable insights.
 
 ## 📊 Key Business Insights
