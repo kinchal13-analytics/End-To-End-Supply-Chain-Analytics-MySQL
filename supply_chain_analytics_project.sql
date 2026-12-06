@@ -93,8 +93,10 @@ group by `Order Item Id`
 having count(*)>1;
 
 
--- PHASE 2 : DATABASE NORMALIZATION--
+SET sql_safe_updates = 1;
 
+
+-- PHASE 2 : DATABASE NORMALIZATION--
 
 CREATE TABLE departments as 
 select distinct 
@@ -253,7 +255,8 @@ SELECT
     product_name, 
     total_sales
 FROM ProductRanking
-WHERE rnk <= 2;
+WHERE rnk <= 2
+ORDER BY department_name, rnk;
 
 
 -- Q4: Risk Management - Regions & Payment Types with Highest Suspected Fraud
