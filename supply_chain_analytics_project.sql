@@ -1,8 +1,8 @@
 /*========================================================================================================================================
   PROJECT TITLE : End-to-End Supply chain & Logistics Analytics (mysql)
-  DARASET: Dataco Smart Supply Cain Dataset ( 105,000+ Records)
+  DATASET: Dataco Smart Supply Chain Dataset ( 105,000+ Records)
   DATABASE : MYSQL ( supply_chain_db)
-  DESCRIPTION : Complete Workflow Including Data Cleaning ,Normalization ( 6 Realational Tables),and Business KPI analysis
+  DESCRIPTION : Complete Workflow Including Data Cleaning ,Normalization ( 6 Relational Tables),and Business KPI analysis
 =========================================================================================================================================*/
 
 
