@@ -246,7 +246,7 @@ WITH ProductRanking AS (
         DENSE_RANK() OVER(PARTITION BY d.department_name ORDER BY SUM(oi.sales) DESC) AS rnk
     FROM order_items oi
     JOIN products p ON oi.product_id = p.product_id
-    JOIN categorys c ON p.category_id = c.category_id
+    JOIN categories c ON p.category_id = c.category_id
     JOIN departments d ON c.department_id = d.department_id
     GROUP BY d.department_name, p.product_name
 )
